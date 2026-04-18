@@ -5,392 +5,848 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Paris Home Locator & Commute Optimizer</title>
     <style>
-        :root {
-            --primary: #2563eb;
-            --bg-color: #f8fafc;
-            --panel-bg: #ffffff;
-            --border: #e2e8f0;
-            --text: #1e293b;
-            --success: #10b981;
-            --muted: #64748b;
-        }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: var(--bg-color);
-            color: var(--text);
-            display: flex;
-            flex-direction: column;
-            height: 100vh;
-        }
-        header {
-            background: var(--panel-bg);
-            padding: 1rem 2rem;
-            border-bottom: 1px solid var(--border);
-            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-        }
-        h1 { margin: 0; font-size: 1.5rem; }
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap');
 
-        .main-container {
-            display: flex;
-            flex: 1;
+        :root {
+            --bg: #f3efe8;
+            --bg-deep: #e4ddd3;
+            --panel: rgba(255, 251, 245, 0.82);
+            --panel-strong: rgba(255, 251, 245, 0.94);
+            --border: rgba(64, 49, 34, 0.12);
+            --shadow: 0 24px 60px rgba(58, 41, 26, 0.12);
+            --text: #24180e;
+            --muted: #6f6256;
+            --primary: #0e6b59;
+            --primary-strong: #095849;
+            --accent: #d77e39;
+            --soft: #efe6d8;
+            --danger: #c2412d;
+            --danger-soft: #fbebe7;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            height: 100%;
+        }
+
+        body {
+            font-family: "Space Grotesk", sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at top left, rgba(215, 126, 57, 0.18), transparent 24rem),
+                radial-gradient(circle at top right, rgba(14, 107, 89, 0.18), transparent 28rem),
+                linear-gradient(180deg, #f8f3ec 0%, #efe8de 42%, #ebe3d8 100%);
             overflow: hidden;
         }
 
-        .sidebar {
-            width: 380px;
-            background: var(--panel-bg);
-            padding: 1.5rem;
-            border-right: 1px solid var(--border);
-            overflow-y: auto;
+        .page-shell {
+            width: min(1440px, calc(100% - 2rem));
+            margin: 0 auto;
+            height: 100vh;
+            padding: 1rem 0;
             display: flex;
             flex-direction: column;
-            gap: 1.5rem;
+            gap: 1rem;
         }
 
-        .map-container {
-            flex: 1;
-            position: relative;
+        .hero-card,
+        .glass-panel {
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            background: var(--panel);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
         }
-        #map {
-            width: 100%;
-            height: 100%;
+
+        .workspace {
+            display: grid;
+            grid-template-columns: minmax(340px, 420px) minmax(0, 1fr);
+            gap: 1.25rem;
+            align-items: stretch;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .sidebar {
+            border-radius: 30px;
+            padding: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            min-height: 0;
+            overflow: auto;
+        }
+
+        .panel-section {
+            padding: 1rem;
+            border-radius: 24px;
+            background: var(--panel-strong);
+            border: 1px solid rgba(64, 49, 34, 0.08);
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .section-kicker {
+            margin: 0;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            font-size: 0.72rem;
+        }
+
+        .section-title {
+            margin: 0.2rem 0 0;
+            font-size: 1.05rem;
+            line-height: 1.3;
+        }
+
+        .section-copy {
+            margin: 0.15rem 0 0;
+            color: var(--muted);
+            font-size: 0.82rem;
+            line-height: 1.5;
         }
 
         .input-group {
             display: flex;
             flex-direction: column;
-            gap: 0.5rem;
+            gap: 0.45rem;
         }
+
         .input-group label {
-            font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--muted);
         }
 
-        /* Standard inputs */
         input[type="text"], select {
-            padding: 0.75rem;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            font-size: 1rem;
-            font-family: inherit;
-            color: var(--text);
-            box-sizing: border-box;
             width: 100%;
+            padding: 0.95rem 1rem;
+            border-radius: 18px;
+            border: 1px solid rgba(64, 49, 34, 0.12);
+            background: rgba(255, 255, 255, 0.82);
+            font: inherit;
+            color: var(--text);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
         }
 
-        /* Styling Google's New Web Components via ::part */
+        select {
+            appearance: none;
+            background-image:
+                linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+                linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+            background-position:
+                calc(100% - 22px) calc(50% - 4px),
+                calc(100% - 16px) calc(50% - 4px);
+            background-size: 6px 6px, 6px 6px;
+            background-repeat: no-repeat;
+            padding-right: 2.8rem;
+        }
+
         gmp-place-autocomplete {
             width: 100%;
         }
+
         gmp-place-autocomplete::part(input) {
-            padding: 0.75rem;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            font-size: 1rem;
-            box-sizing: border-box;
             width: 100%;
-            font-family: inherit;
+            padding: 0.95rem 1rem;
+            border-radius: 18px;
+            border: 1px solid rgba(64, 49, 34, 0.12);
+            background: rgba(255, 255, 255, 0.82);
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 0.98rem;
             color: var(--text);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+        }
+
+        .home-hint {
+            margin-top: 0.65rem;
+            color: var(--muted);
+            font-size: 0.8rem;
+            line-height: 1.45;
         }
 
         .destinations-wrapper {
-            background: var(--bg-color);
-            padding: 1rem;
-            border-radius: 8px;
-            border: 1px solid var(--border);
             display: flex;
             flex-direction: column;
-            gap: 1rem;
+            gap: 0.9rem;
         }
+
         .destinations-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 1rem;
         }
+
         .destinations-list {
             display: flex;
             flex-direction: column;
             gap: 0.75rem;
         }
+
         .destination-item {
-            background: var(--panel-bg);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 0.85rem 0.9rem;
+            border-radius: 22px;
+            padding: 0.9rem 1rem;
+            background: rgba(255, 255, 255, 0.78);
+            border: 1px solid rgba(64, 49, 34, 0.1);
         }
+
         .destination-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 0.75rem;
+            gap: 0.8rem;
         }
+
         .destination-title {
-            font-size: 0.95rem;
-            font-weight: 700;
-            color: var(--text);
-        }
-        .destination-actions {
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.65rem;
+            font-size: 1rem;
+            font-weight: 700;
         }
+
+        .destination-title::before {
+            content: "";
+            width: 0.6rem;
+            height: 0.6rem;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            box-shadow: 0 0 0 6px rgba(215, 126, 57, 0.12);
+        }
+
+        .destination-actions,
+        .editor-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            flex-wrap: wrap;
+        }
+
         .destination-empty {
-            font-size: 0.9rem;
+            padding: 1.05rem;
+            border-radius: 22px;
+            border: 1px dashed rgba(64, 49, 34, 0.16);
+            background: rgba(255, 255, 255, 0.58);
             color: var(--muted);
-            background: var(--panel-bg);
-            border: 1px dashed var(--border);
-            border-radius: 10px;
-            padding: 1rem;
-            text-align: center;
+            font-size: 0.92rem;
+            line-height: 1.6;
         }
+
         .destination-editor {
-            background: var(--panel-bg);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 1rem;
             display: none;
             flex-direction: column;
             gap: 0.9rem;
+            padding: 1rem;
+            border-radius: 22px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(248, 241, 231, 0.92));
+            border: 1px solid rgba(64, 49, 34, 0.1);
         }
+
         .editor-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 1rem;
         }
+
         .editor-title {
-            font-size: 0.95rem;
+            font-size: 1rem;
             font-weight: 700;
         }
-        .editor-actions {
+
+        .action-stack {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.8rem;
+        }
+
+        .default-mode-row {
             display: flex;
-            justify-content: flex-end;
-            gap: 0.65rem;
+            align-items: center;
+            gap: 0.9rem;
+            flex-wrap: wrap;
+        }
+
+        .default-mode-label {
+            color: var(--muted);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .mode-toggle {
+            display: inline-flex;
+            padding: 0.3rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(64, 49, 34, 0.12);
+            gap: 0.25rem;
+        }
+
+        .mode-toggle-button {
+            min-width: 3rem;
+            padding: 0.68rem 0.8rem;
+            border-radius: 999px;
+            background: transparent;
+            color: var(--muted);
+            box-shadow: none;
+            font-size: 1rem;
+        }
+
+        .mode-toggle-button:hover {
+            background: rgba(14, 107, 89, 0.08);
+            box-shadow: none;
+            transform: none;
+        }
+
+        .mode-toggle-button.active {
+            background: linear-gradient(135deg, var(--primary), var(--primary-strong));
+            color: #fff;
+            box-shadow: 0 10px 20px rgba(14, 107, 89, 0.18);
         }
 
         button {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 0.75rem;
-            border-radius: 6px;
-            font-size: 1rem;
-            font-weight: 600;
+            appearance: none;
+            border: 0;
+            border-radius: 999px;
+            padding: 0.9rem 1.1rem;
+            background: linear-gradient(135deg, var(--primary), var(--primary-strong));
+            color: #fff;
+            font: inherit;
+            font-weight: 700;
+            letter-spacing: 0.01em;
             cursor: pointer;
-            transition: background 0.2s;
+            transition: transform 160ms ease, box-shadow 160ms ease, opacity 160ms ease, background 160ms ease;
+            box-shadow: 0 12px 24px rgba(14, 107, 89, 0.22);
         }
-        button:hover { background: #1d4ed8; }
-        button:disabled { background: #94a3b8; cursor: not-allowed; }
+
+        button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 16px 28px rgba(14, 107, 89, 0.24);
+        }
+
+        button:disabled {
+            opacity: 0.56;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
         .secondary-button,
         .ghost-button,
         .icon-button {
-            padding: 0.55rem 0.8rem;
-            font-size: 0.85rem;
-        }
-        .secondary-button {
-            background: #e2e8f0;
-            color: var(--text);
-        }
-        .secondary-button:hover {
-            background: #cbd5e1;
-        }
-        .ghost-button {
-            background: transparent;
-            color: var(--text);
-            border: 1px solid var(--border);
-        }
-        .ghost-button:hover {
-            background: #f8fafc;
-        }
-        .icon-button {
-            background: transparent;
-            color: var(--muted);
-            border: 1px solid var(--border);
-        }
-        .icon-button:hover {
-            background: #f8fafc;
-            color: var(--text);
-        }
-        .danger-button {
-            color: #dc2626;
-        }
-        .danger-button:hover {
-            background: #fef2f2;
-            color: #b91c1c;
+            padding: 0.65rem 0.9rem;
+            font-size: 0.84rem;
+            box-shadow: none;
         }
 
-        #save-btn { background: #10b981; margin-top: 0.5rem; display: none; }
-        #save-btn:hover { background: #059669; }
+        .secondary-button {
+            background: linear-gradient(135deg, #2f3f67, #1f2d4b);
+        }
+
+        .ghost-button {
+            background: rgba(255, 255, 255, 0.8);
+            color: var(--text);
+            border: 1px solid rgba(64, 49, 34, 0.12);
+        }
+
+        .icon-button {
+            background: rgba(255, 255, 255, 0.86);
+            color: var(--muted);
+            border: 1px solid rgba(64, 49, 34, 0.1);
+        }
+
+        .danger-button {
+            color: var(--danger);
+        }
+
+        .danger-button:hover {
+            background: var(--danger-soft);
+            color: #9c2a1b;
+        }
+
+        #calc-btn {
+            font-size: 1rem;
+            padding: 1rem 1.15rem;
+        }
+
+        #save-btn {
+            display: none;
+            background: linear-gradient(135deg, #d77e39, #b65f24);
+            box-shadow: 0 12px 24px rgba(183, 99, 38, 0.26);
+        }
+
+        .map-stage {
+            border-radius: 34px;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            min-height: 0;
+        }
+
+        .map-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.35rem 0.25rem 0;
+        }
+
+        .map-header h2,
+        .saved-header h2 {
+            margin: 0;
+            font-size: 1.2rem;
+        }
+
+        .map-header p,
+        .saved-header p {
+            margin: 0.3rem 0 0;
+            color: var(--muted);
+            font-size: 0.84rem;
+            line-height: 1.5;
+        }
+
+        .map-badge {
+            padding: 0.6rem 0.85rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(64, 49, 34, 0.08);
+            color: var(--muted);
+            font-size: 0.76rem;
+            white-space: nowrap;
+        }
+
+        .map-frame {
+            position: relative;
+            flex: 1;
+            min-height: 0;
+            overflow: hidden;
+            border-radius: 28px;
+            border: 1px solid rgba(64, 49, 34, 0.08);
+            background: #ddd5c9;
+        }
+
+        #map {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .map-overlay {
+            position: absolute;
+            left: 1rem;
+            right: 1rem;
+            bottom: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            pointer-events: none;
+        }
+
+        .map-tip {
+            padding: 0.7rem 0.85rem;
+            border-radius: 18px;
+            background: rgba(30, 23, 16, 0.72);
+            color: #fff9f1;
+            font-size: 0.78rem;
+            line-height: 1.4;
+            box-shadow: 0 16px 32px rgba(30, 23, 16, 0.18);
+        }
 
         .saved-section {
-            background: var(--panel-bg);
-            padding: 1.5rem 2rem;
-            border-top: 1px solid var(--border);
-            height: 250px;
-            overflow-y: auto;
+            border-radius: 30px;
+            padding: 0.9rem 1rem 1rem;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
         }
+
+        .saved-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0;
+            margin-bottom: 0.7rem;
+        }
+
+        .saved-toggle {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.45rem 0.3rem;
+            background: transparent;
+            color: var(--text);
+            box-shadow: none;
+            border-radius: 18px;
+        }
+
+        .saved-toggle:hover {
+            transform: none;
+            box-shadow: none;
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .saved-toggle-label {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.15rem;
+        }
+
+        .saved-toggle-meta {
+            color: var(--muted);
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .saved-toggle-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.1rem;
+            height: 2.1rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(64, 49, 34, 0.08);
+            color: var(--muted);
+            font-size: 0.95rem;
+            transition: transform 160ms ease;
+        }
+
+        .saved-section.expanded .saved-toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        .saved-wrapper {
+            overflow: auto;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(64, 49, 34, 0.08);
+            flex: 1;
+            min-height: 0;
+        }
+
+        .saved-section.collapsed .saved-wrapper {
+            display: none;
+        }
+
         table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 1rem;
         }
-        th, td {
+
+        th,
+        td {
+            padding: 1rem 1.05rem;
             text-align: left;
-            padding: 0.75rem;
-            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+            border-bottom: 1px solid rgba(64, 49, 34, 0.08);
         }
-        th { background-color: var(--bg-color); font-weight: 600; }
+
+        th {
+            position: sticky;
+            top: 0;
+            background: rgba(247, 241, 233, 0.96);
+            color: var(--muted);
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
         .saved-row {
             cursor: pointer;
+            transition: background 160ms ease;
         }
+
         .saved-row:hover {
-            background: #f8fbff;
+            background: rgba(238, 247, 244, 0.85);
         }
+
         .saved-row.active {
-            background: #eff6ff;
+            background: rgba(223, 242, 236, 0.96);
         }
+
         .saved-row td:last-child {
             cursor: default;
+            white-space: nowrap;
         }
+
         .saved-destination-list {
             display: flex;
             flex-direction: column;
-            gap: 0.35rem;
+            gap: 0.55rem;
         }
+
         .saved-destination-line {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.35rem;
-            font-size: 0.9rem;
+            gap: 0.35rem 0.5rem;
+            align-items: baseline;
+            font-size: 0.92rem;
         }
+
         .saved-destination-name {
             font-weight: 700;
         }
+
         .saved-destination-meta {
             color: var(--muted);
         }
 
         .route-result {
-            font-size: 0.9rem;
-            color: #475569;
-            margin-top: 0.25rem;
             display: none;
+            margin-top: 0.75rem;
         }
+
         .mode-options {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-top: 0.25rem;
+            gap: 0.55rem;
         }
+
         .mode-chip {
             display: inline-flex;
             align-items: center;
-            gap: 0.35rem;
-            padding: 0.5rem 0.65rem;
-            border: 1px solid var(--border);
+            gap: 0.4rem;
+            padding: 0.62rem 0.8rem;
             border-radius: 999px;
-            background: #fff;
+            border: 1px solid rgba(64, 49, 34, 0.12);
+            background: rgba(255, 255, 255, 0.9);
             color: var(--text);
-            font-size: 0.85rem;
-            font-weight: 500;
-            cursor: pointer;
+            font-size: 0.82rem;
+            font-weight: 600;
+            box-shadow: none;
         }
+
         .mode-chip:hover {
-            border-color: var(--primary);
-            background: #eff6ff;
+            background: rgba(240, 247, 244, 0.95);
+            border-color: rgba(14, 107, 89, 0.35);
         }
+
         .mode-chip.selected {
-            background: var(--primary);
-            border-color: var(--primary);
+            background: linear-gradient(135deg, var(--primary), var(--primary-strong));
+            border-color: transparent;
             color: #fff;
         }
+
         .mode-chip.unavailable {
-            cursor: default;
+            background: rgba(243, 239, 232, 0.9);
             color: var(--muted);
-            background: #f1f5f9;
         }
+
         .mode-chip.unavailable:hover {
-            border-color: var(--border);
-            background: #f1f5f9;
+            transform: none;
+            box-shadow: none;
+            border-color: rgba(64, 49, 34, 0.12);
         }
+
         .mode-chip-label {
-            font-weight: 600;
+            font-weight: 700;
+        }
+
+        @media (max-width: 1100px) {
+            .workspace {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar,
+            .map-stage {
+                min-height: 0;
+            }
+
+            .map-frame {
+                min-height: 420px;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .page-shell {
+                width: min(100% - 1rem, 1440px);
+                padding: 0.5rem 0;
+            }
+
+            .sidebar,
+            .map-stage,
+            .saved-section {
+                border-radius: 24px;
+            }
+
+            .section-heading,
+            .destinations-header,
+            .map-header,
+            .saved-header,
+            .editor-header,
+            .destination-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .destination-actions,
+            .editor-actions {
+                width: 100%;
+            }
+
+            .destination-actions button,
+            .editor-actions button,
+            .secondary-button,
+            .ghost-button,
+            .icon-button,
+            .mode-toggle {
+                width: 100%;
+            }
+
+            .mode-toggle-button {
+                flex: 1;
+            }
+
+            .map-overlay {
+                position: static;
+                margin-top: 0.8rem;
+            }
+
+            th,
+            td {
+                padding: 0.9rem 0.8rem;
+            }
         }
     </style>
 </head>
 <body>
-
-    <header>
-        <h1>Paris Commute Optimizer</h1>
-    </header>
-
-    <div class="main-container">
-        <div class="sidebar">
-            <div class="input-group">
-                <label for="home-input">📍 Potential New Home</label>
-                <gmp-place-autocomplete id="home-input" placeholder="Enter an address in Paris..."></gmp-place-autocomplete>
-            </div>
-
-            <div class="input-group">
-                <label for="mode-select">🚇 Default Preferred Mode</label>
-                <select id="mode-select">
-                    <option value="TRANSIT" selected>Public Transit</option>
-                    <option value="BICYCLING">Bicycling</option>
-                    <option value="WALKING">Walking</option>
-                </select>
-            </div>
-
-            <div class="destinations-wrapper">
-                <div class="destinations-header">
-                    <label>🎯 Usual Destinations</label>
-                    <button type="button" class="secondary-button" onclick="startCreatingDestination()">+ Add</button>
-                </div>
-                <div id="destinations-list" class="destinations-list"></div>
-                <div id="destination-editor" class="destination-editor">
-                    <div class="editor-header">
-                        <div id="destination-editor-title" class="editor-title">New destination</div>
-                        <button type="button" class="ghost-button" onclick="cancelDestinationEdit()">Close</button>
+    <div class="page-shell">
+        <div class="workspace">
+            <aside class="sidebar glass-panel">
+                <section class="panel-section">
+                    <div class="section-heading">
+                        <div>
+                            <h2 class="section-title">Potential new home</h2>
+                        </div>
                     </div>
                     <div class="input-group">
-                        <label for="destination-name-input">Name</label>
-                        <input type="text" id="destination-name-input" placeholder="Work, Gym, Parents...">
+                        <label for="home-input">Home address</label>
+                        <gmp-place-autocomplete id="home-input" placeholder="Enter an address in Paris..."></gmp-place-autocomplete>
                     </div>
-                    <div class="input-group">
-                        <label for="destination-address-input">Address</label>
-                        <gmp-place-autocomplete id="destination-address-input" placeholder="Enter an address in Paris..."></gmp-place-autocomplete>
+                    <div class="home-hint">Clicking the map can set the home directly.</div>
+                </section>
+
+                <section class="panel-section">
+                    <div class="section-heading">
+                        <div>
+                            <h2 class="section-title">Route preference</h2>
+                        </div>
                     </div>
-                    <div class="editor-actions">
-                        <button type="button" class="ghost-button" onclick="cancelDestinationEdit()">Cancel</button>
-                        <button type="button" onclick="saveDestinationDefinition()">Save destination</button>
+                    <div class="default-mode-row">
+                        <span class="default-mode-label">Default</span>
+                        <div class="mode-toggle" role="tablist" aria-label="Default route preference">
+                            <button type="button" class="mode-toggle-button active" data-mode="TRANSIT" onclick="setPreferredMode('TRANSIT')" aria-label="Public transit">🚇</button>
+                            <button type="button" class="mode-toggle-button" data-mode="BICYCLING" onclick="setPreferredMode('BICYCLING')" aria-label="Bicycling">🚲</button>
+                            <button type="button" class="mode-toggle-button" data-mode="WALKING" onclick="setPreferredMode('WALKING')" aria-label="Walking">🚶</button>
+                        </div>
+                    </div>
+                    <select id="mode-select" hidden>
+                        <option value="TRANSIT" selected>Public Transit</option>
+                        <option value="BICYCLING">Bicycling</option>
+                        <option value="WALKING">Walking</option>
+                    </select>
+                </section>
+
+                <section class="panel-section destinations-wrapper">
+                    <div class="section-heading">
+                        <div>
+                            <h2 class="section-title">Usual destinations</h2>
+                        </div>
+                    </div>
+                    <div class="destinations-header">
+                        <div></div>
+                        <button type="button" class="secondary-button" onclick="startCreatingDestination()">+ Add destination</button>
+                    </div>
+                    <div id="destinations-list" class="destinations-list"></div>
+                    <div id="destination-editor" class="destination-editor">
+                        <div class="editor-header">
+                            <div id="destination-editor-title" class="editor-title">New destination</div>
+                            <button type="button" class="ghost-button" onclick="cancelDestinationEdit()">Close</button>
+                        </div>
+                        <div class="input-group">
+                            <label for="destination-name-input">Name</label>
+                            <input type="text" id="destination-name-input" placeholder="Work, Gym, Parents...">
+                        </div>
+                        <div class="input-group">
+                            <label for="destination-address-input">Address</label>
+                            <gmp-place-autocomplete id="destination-address-input" placeholder="Enter an address in Paris..."></gmp-place-autocomplete>
+                        </div>
+                        <div class="editor-actions">
+                            <button type="button" class="ghost-button" onclick="cancelDestinationEdit()">Cancel</button>
+                            <button type="button" onclick="saveDestinationDefinition()">Save destination</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="action-stack">
+                    <button id="calc-btn" onclick="calculateRoutes()">Calculate Routes</button>
+                    <button id="save-btn" onclick="saveLocation()">Save This Scenario</button>
+                </section>
+            </aside>
+
+            <section class="map-stage glass-panel">
+                <div class="map-header">
+                    <div>
+                        <h2>Map</h2>
+                    </div>
+                    <div class="map-badge">Paris only • Saved locally</div>
+                </div>
+                <div class="map-frame">
+                    <div id="map"></div>
+                    <div class="map-overlay">
+                        <div class="map-tip">Click to place home.</div>
+                        <div class="map-tip">Saved rows restore routes.</div>
                     </div>
                 </div>
+            </section>
+        </div>
+
+        <section id="saved-section" class="saved-section glass-panel collapsed">
+            <div class="saved-header">
+                <button type="button" class="saved-toggle" onclick="toggleSavedSection()">
+                    <span class="saved-toggle-label">
+                        <span class="section-title">Saved locations recap</span>
+                        <span id="saved-toggle-meta" class="saved-toggle-meta">0 saved scenarios</span>
+                    </span>
+                    <span class="saved-toggle-icon">▾</span>
+                </button>
             </div>
-
-            <button id="calc-btn" onclick="calculateRoutes()">Calculate Routes</button>
-            <button id="save-btn" onclick="saveLocation()">⭐ Save this Location</button>
-        </div>
-
-        <div class="map-container">
-            <div id="map"></div>
-        </div>
-    </div>
-
-    <div class="saved-section">
-        <h2>Saved Locations Recap</h2>
-        <table>
-            <thead>
-                <tr>
-                    <th>Potential Home</th>
-                    <th>Destinations</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody id="saved-table-body">
-                </tbody>
-        </table>
+            <div class="saved-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Potential Home</th>
+                            <th>Destinations</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="saved-table-body">
+                    </tbody>
+                </table>
+            </div>
+        </section>
     </div>
 
     <script>
@@ -585,6 +1041,38 @@
             if (savedState.preferredMode && TRAVEL_MODES.some(mode => mode.value === savedState.preferredMode)) {
                 document.getElementById("mode-select").value = savedState.preferredMode;
             }
+
+            updatePreferredModeUI();
+        }
+
+        function updatePreferredModeUI() {
+            const currentMode = document.getElementById("mode-select").value;
+            document.querySelectorAll(".mode-toggle-button").forEach(button => {
+                const isActive = button.dataset.mode === currentMode;
+                button.classList.toggle("active", isActive);
+                button.setAttribute("aria-pressed", String(isActive));
+            });
+        }
+
+        function setPreferredMode(modeValue) {
+            document.getElementById("mode-select").value = modeValue;
+            updatePreferredModeUI();
+            persistFormState();
+        }
+
+        function toggleSavedSection(forceExpanded = null) {
+            const section = document.getElementById("saved-section");
+            const shouldExpand = forceExpanded === null
+                ? section.classList.contains("collapsed")
+                : forceExpanded;
+
+            section.classList.toggle("collapsed", !shouldExpand);
+            section.classList.toggle("expanded", shouldExpand);
+        }
+
+        function updateSavedSectionMeta(count) {
+            const meta = document.getElementById("saved-toggle-meta");
+            meta.textContent = count === 1 ? "1 saved scenario" : `${count} saved scenarios`;
         }
 
         function loadUsualDestinations() {
@@ -858,9 +1346,13 @@
             });
 
             ["home-input", "destination-address-input"].forEach(setupAddressAutocomplete);
-            document.getElementById("mode-select").addEventListener("change", persistFormState);
+            document.getElementById("mode-select").addEventListener("change", () => {
+                updatePreferredModeUI();
+                persistFormState();
+            });
 
             restoreFormState();
+            updatePreferredModeUI();
             syncHomeMarkerFromInput();
             loadUsualDestinations();
             renderUsualDestinations();
@@ -1037,6 +1529,7 @@
             tbody.innerHTML = "";
 
             const saved = JSON.parse(localStorage.getItem("savedHomes") || "[]");
+            updateSavedSectionMeta(saved.length);
 
             if (saved.length === 0) {
                 tbody.innerHTML = '<tr><td colspan="3" style="text-align:center; color:#64748b;">No locations saved yet.</td></tr>';
