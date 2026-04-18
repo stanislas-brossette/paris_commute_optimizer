@@ -73,17 +73,17 @@
 
         .sidebar {
             border-radius: 30px;
-            padding: 1.2rem;
+            padding: 1rem;
             display: flex;
             flex-direction: column;
-            gap: 1rem;
+            gap: 0.8rem;
             min-height: 0;
             overflow: auto;
         }
 
         .panel-section {
-            padding: 1rem;
-            border-radius: 24px;
+            padding: 0.85rem;
+            border-radius: 22px;
             background: var(--panel-strong);
             border: 1px solid rgba(64, 49, 34, 0.08);
         }
@@ -131,6 +131,18 @@
             color: var(--muted);
         }
 
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
         input[type="text"], select {
             width: 100%;
             padding: 0.95rem 1rem;
@@ -172,34 +184,58 @@
         }
 
         .home-hint {
-            margin-top: 0.65rem;
+            margin-top: 0.35rem;
             color: var(--muted);
-            font-size: 0.8rem;
-            line-height: 1.45;
+            font-size: 0.74rem;
+            line-height: 1.35;
+        }
+
+        .home-panel {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .home-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.85rem;
+            height: 2.85rem;
+            border-radius: 18px;
+            background: linear-gradient(135deg, rgba(14, 107, 89, 0.14), rgba(215, 126, 57, 0.14));
+            color: var(--primary);
+            font-size: 1.2rem;
+            flex: 0 0 auto;
+        }
+
+        .home-field {
+            flex: 1;
+            min-width: 0;
         }
 
         .destinations-wrapper {
             display: flex;
             flex-direction: column;
-            gap: 0.9rem;
+            gap: 0.7rem;
         }
 
         .destinations-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 1rem;
+            gap: 0.75rem;
         }
 
         .destinations-list {
             display: flex;
             flex-direction: column;
-            gap: 0.75rem;
+            gap: 0.55rem;
         }
 
         .destination-item {
-            border-radius: 22px;
-            padding: 0.9rem 1rem;
+            border-radius: 18px;
+            padding: 0.7rem 0.8rem;
             background: rgba(255, 255, 255, 0.78);
             border: 1px solid rgba(64, 49, 34, 0.1);
         }
@@ -214,8 +250,8 @@
         .destination-title {
             display: flex;
             align-items: center;
-            gap: 0.65rem;
-            font-size: 1rem;
+            gap: 0.55rem;
+            font-size: 0.92rem;
             font-weight: 700;
         }
 
@@ -225,7 +261,7 @@
             height: 0.6rem;
             border-radius: 999px;
             background: linear-gradient(135deg, var(--accent), var(--primary));
-            box-shadow: 0 0 0 6px rgba(215, 126, 57, 0.12);
+            box-shadow: 0 0 0 4px rgba(215, 126, 57, 0.12);
         }
 
         .destination-actions,
@@ -236,22 +272,30 @@
             flex-wrap: wrap;
         }
 
+        .destination-actions .icon-button {
+            width: 2.2rem;
+            height: 2.2rem;
+            padding: 0;
+            justify-content: center;
+            font-size: 0.95rem;
+        }
+
         .destination-empty {
-            padding: 1.05rem;
-            border-radius: 22px;
+            padding: 0.85rem;
+            border-radius: 18px;
             border: 1px dashed rgba(64, 49, 34, 0.16);
             background: rgba(255, 255, 255, 0.58);
             color: var(--muted);
-            font-size: 0.92rem;
-            line-height: 1.6;
+            font-size: 0.84rem;
+            line-height: 1.45;
         }
 
         .destination-editor {
             display: none;
             flex-direction: column;
-            gap: 0.9rem;
-            padding: 1rem;
-            border-radius: 22px;
+            gap: 0.75rem;
+            padding: 0.85rem;
+            border-radius: 18px;
             background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(248, 241, 231, 0.92));
             border: 1px solid rgba(64, 49, 34, 0.1);
         }
@@ -264,7 +308,7 @@
         }
 
         .editor-title {
-            font-size: 1rem;
+            font-size: 0.9rem;
             font-weight: 700;
         }
 
@@ -277,13 +321,13 @@
         .default-mode-row {
             display: flex;
             align-items: center;
-            gap: 0.9rem;
+            gap: 0.7rem;
             flex-wrap: wrap;
         }
 
         .default-mode-label {
             color: var(--muted);
-            font-size: 0.78rem;
+            font-size: 0.72rem;
             font-weight: 700;
             letter-spacing: 0.08em;
             text-transform: uppercase;
@@ -299,13 +343,13 @@
         }
 
         .mode-toggle-button {
-            min-width: 3rem;
-            padding: 0.68rem 0.8rem;
+            min-width: 2.7rem;
+            padding: 0.58rem 0.68rem;
             border-radius: 999px;
             background: transparent;
             color: var(--muted);
             box-shadow: none;
-            font-size: 1rem;
+            font-size: 0.95rem;
         }
 
         .mode-toggle-button:hover {
@@ -350,8 +394,8 @@
         .secondary-button,
         .ghost-button,
         .icon-button {
-            padding: 0.65rem 0.9rem;
-            font-size: 0.84rem;
+            padding: 0.5rem 0.72rem;
+            font-size: 0.76rem;
             box-shadow: none;
         }
 
@@ -627,13 +671,13 @@
         .mode-chip {
             display: inline-flex;
             align-items: center;
-            gap: 0.4rem;
-            padding: 0.62rem 0.8rem;
+            gap: 0.45rem;
+            padding: 0.56rem 0.7rem;
             border-radius: 999px;
             border: 1px solid rgba(64, 49, 34, 0.12);
             background: rgba(255, 255, 255, 0.9);
             color: var(--text);
-            font-size: 0.82rem;
+            font-size: 0.78rem;
             font-weight: 600;
             box-shadow: none;
         }
@@ -661,7 +705,15 @@
         }
 
         .mode-chip-label {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 1rem;
             font-weight: 700;
+        }
+
+        .mode-chip-duration {
+            font-variant-numeric: tabular-nums;
         }
 
         @media (max-width: 1100px) {
@@ -736,24 +788,17 @@
         <div class="workspace">
             <aside class="sidebar glass-panel">
                 <section class="panel-section">
-                    <div class="section-heading">
-                        <div>
-                            <h2 class="section-title">Potential new home</h2>
+                    <div class="home-panel">
+                        <div class="home-icon" aria-hidden="true">⌂</div>
+                        <div class="home-field input-group">
+                            <label for="home-input" class="sr-only">Home address</label>
+                            <gmp-place-autocomplete id="home-input" placeholder="Potential new home..."></gmp-place-autocomplete>
                         </div>
-                    </div>
-                    <div class="input-group">
-                        <label for="home-input">Home address</label>
-                        <gmp-place-autocomplete id="home-input" placeholder="Enter an address in Paris..."></gmp-place-autocomplete>
                     </div>
                     <div class="home-hint">Clicking the map can set the home directly.</div>
                 </section>
 
                 <section class="panel-section">
-                    <div class="section-heading">
-                        <div>
-                            <h2 class="section-title">Route preference</h2>
-                        </div>
-                    </div>
                     <div class="default-mode-row">
                         <span class="default-mode-label">Default</span>
                         <div class="mode-toggle" role="tablist" aria-label="Default route preference">
@@ -770,13 +815,8 @@
                 </section>
 
                 <section class="panel-section destinations-wrapper">
-                    <div class="section-heading">
-                        <div>
-                            <h2 class="section-title">Usual destinations</h2>
-                        </div>
-                    </div>
                     <div class="destinations-header">
-                        <div></div>
+                        <h2 class="section-title">Usual destinations</h2>
                         <button type="button" class="secondary-button" onclick="startCreatingDestination()">+ Add destination</button>
                     </div>
                     <div id="destinations-list" class="destinations-list"></div>
@@ -1120,6 +1160,25 @@
             return selectedModes.filter(Boolean).join(" / ");
         }
 
+        function compactDurationText(durationText = "") {
+            const normalized = String(durationText).toLowerCase().trim();
+            if (!normalized) return "-";
+
+            const hoursMatch = normalized.match(/(\d+)\s*hour/);
+            const minutesMatch = normalized.match(/(\d+)\s*min/);
+
+            const hours = hoursMatch ? Number(hoursMatch[1]) : 0;
+            const minutes = minutesMatch ? Number(minutesMatch[1]) : 0;
+            const totalMinutes = (hours * 60) + minutes;
+
+            if (totalMinutes > 0) {
+                return `${totalMinutes}'`;
+            }
+
+            const fallbackNumber = normalized.match(/(\d+)/);
+            return fallbackNumber ? `${fallbackNumber[1]}'` : durationText;
+        }
+
         function setActiveSavedRow(index) {
             activeSavedIndex = index;
             document.querySelectorAll(".saved-row").forEach((row, rowIndex) => {
@@ -1226,13 +1285,17 @@
                 const editButton = document.createElement("button");
                 editButton.type = "button";
                 editButton.className = "icon-button";
-                editButton.textContent = "Edit";
+                editButton.textContent = "✎";
+                editButton.title = "Edit";
+                editButton.setAttribute("aria-label", `Edit ${destination.name}`);
                 editButton.addEventListener("click", () => startEditingDestination(index));
 
                 const deleteButton = document.createElement("button");
                 deleteButton.type = "button";
                 deleteButton.className = "icon-button danger-button";
-                deleteButton.textContent = "Delete";
+                deleteButton.textContent = "×";
+                deleteButton.title = "Delete";
+                deleteButton.setAttribute("aria-label", `Delete ${destination.name}`);
                 deleteButton.addEventListener("click", () => deleteDestinationDefinition(index));
 
                 actions.append(editButton, deleteButton);
@@ -1271,12 +1334,14 @@
                 if (!modeData?.available) {
                     button.classList.add("unavailable");
                     button.disabled = true;
-                    button.innerHTML = `<span class="mode-chip-label">${mode.icon} ${mode.label}</span><span>Unavailable</span>`;
+                    button.innerHTML = `<span class="mode-chip-label" aria-hidden="true">${mode.icon}</span><span class="mode-chip-duration">--</span>`;
+                    button.setAttribute("aria-label", `${mode.label} unavailable`);
                 } else {
                     if (routeSelections[destinationIndex]?.selectedMode === mode.value) {
                         button.classList.add("selected");
                     }
-                    button.innerHTML = `<span class="mode-chip-label">${mode.icon} ${mode.label}</span><span>${modeData.durationText} (${modeData.distanceText})</span>`;
+                    button.innerHTML = `<span class="mode-chip-label" aria-hidden="true">${mode.icon}</span><span class="mode-chip-duration">${modeData.durationText}</span>`;
+                    button.setAttribute("aria-label", `${mode.label} ${modeData.durationText}`);
                     button.addEventListener("click", () => selectModeForDestination(destinationIndex, mode.value));
                 }
 
@@ -1432,15 +1497,16 @@
                             const { routes } = await Route.computeRoutes(request);
                             if (!routes || routes.length === 0) throw new Error("No route found");
 
-                            const route = routes[0];
-                            const leg = route.legs[0];
-                            modeResults[travelMode.value] = {
-                                available: true,
-                                route,
-                                label: travelMode.label,
-                                durationText: leg.localizedValues?.duration || leg.localizedValues?.staticDuration || "-",
-                                distanceText: leg.localizedValues?.distance || "-"
-                            };
+                        const route = routes[0];
+                        const leg = route.legs[0];
+                        const rawDurationText = leg.localizedValues?.duration || leg.localizedValues?.staticDuration || "-";
+                        modeResults[travelMode.value] = {
+                            available: true,
+                            route,
+                            label: travelMode.label,
+                            durationText: compactDurationText(rawDurationText),
+                            distanceText: leg.localizedValues?.distance || "-"
+                        };
                         } catch (error) {
                             console.error(`Route request failed for ${travelMode.value}`, error);
                             modeResults[travelMode.value] = {
@@ -1551,7 +1617,9 @@
                 const deleteButton = document.createElement("button");
                 deleteButton.type = "button";
                 deleteButton.className = "icon-button danger-button";
-                deleteButton.textContent = "Delete";
+                deleteButton.textContent = "×";
+                deleteButton.title = "Delete";
+                deleteButton.setAttribute("aria-label", `Delete saved location ${item.address}`);
                 deleteButton.addEventListener("click", event => deleteLocation(event, index));
                 actionCell.appendChild(deleteButton);
 
