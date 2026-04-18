@@ -11,6 +11,8 @@
             --panel-bg: #ffffff;
             --border: #e2e8f0;
             --text: #1e293b;
+            --success: #10b981;
+            --muted: #64748b;
         }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -67,11 +69,15 @@
         }
 
         /* Standard inputs */
-        select {
+        input[type="text"], select {
             padding: 0.75rem;
             border: 1px solid var(--border);
             border-radius: 6px;
             font-size: 1rem;
+            font-family: inherit;
+            color: var(--text);
+            box-sizing: border-box;
+            width: 100%;
         }
 
         /* Styling Google's New Web Components via ::part */
@@ -98,6 +104,72 @@
             flex-direction: column;
             gap: 1rem;
         }
+        .destinations-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+        .destinations-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .destination-item {
+            background: var(--panel-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.85rem 0.9rem;
+        }
+        .destination-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+        .destination-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .destination-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .destination-empty {
+            font-size: 0.9rem;
+            color: var(--muted);
+            background: var(--panel-bg);
+            border: 1px dashed var(--border);
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+        }
+        .destination-editor {
+            background: var(--panel-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1rem;
+            display: none;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+        .editor-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+        .editor-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+        .editor-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.65rem;
+        }
 
         button {
             background: var(--primary);
@@ -112,6 +184,43 @@
         }
         button:hover { background: #1d4ed8; }
         button:disabled { background: #94a3b8; cursor: not-allowed; }
+        .secondary-button,
+        .ghost-button,
+        .icon-button {
+            padding: 0.55rem 0.8rem;
+            font-size: 0.85rem;
+        }
+        .secondary-button {
+            background: #e2e8f0;
+            color: var(--text);
+        }
+        .secondary-button:hover {
+            background: #cbd5e1;
+        }
+        .ghost-button {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+        .ghost-button:hover {
+            background: #f8fafc;
+        }
+        .icon-button {
+            background: transparent;
+            color: var(--muted);
+            border: 1px solid var(--border);
+        }
+        .icon-button:hover {
+            background: #f8fafc;
+            color: var(--text);
+        }
+        .danger-button {
+            color: #dc2626;
+        }
+        .danger-button:hover {
+            background: #fef2f2;
+            color: #b91c1c;
+        }
 
         #save-btn { background: #10b981; margin-top: 0.5rem; display: none; }
         #save-btn:hover { background: #059669; }
@@ -134,12 +243,81 @@
             border-bottom: 1px solid var(--border);
         }
         th { background-color: var(--bg-color); font-weight: 600; }
+        .saved-row {
+            cursor: pointer;
+        }
+        .saved-row:hover {
+            background: #f8fbff;
+        }
+        .saved-row.active {
+            background: #eff6ff;
+        }
+        .saved-row td:last-child {
+            cursor: default;
+        }
+        .saved-destination-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+        .saved-destination-line {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            font-size: 0.9rem;
+        }
+        .saved-destination-name {
+            font-weight: 700;
+        }
+        .saved-destination-meta {
+            color: var(--muted);
+        }
 
         .route-result {
             font-size: 0.9rem;
             color: #475569;
             margin-top: 0.25rem;
             display: none;
+        }
+        .mode-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.25rem;
+        }
+        .mode-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.5rem 0.65rem;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: #fff;
+            color: var(--text);
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .mode-chip:hover {
+            border-color: var(--primary);
+            background: #eff6ff;
+        }
+        .mode-chip.selected {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #fff;
+        }
+        .mode-chip.unavailable {
+            cursor: default;
+            color: var(--muted);
+            background: #f1f5f9;
+        }
+        .mode-chip.unavailable:hover {
+            border-color: var(--border);
+            background: #f1f5f9;
+        }
+        .mode-chip-label {
+            font-weight: 600;
         }
     </style>
 </head>
@@ -157,29 +335,37 @@
             </div>
 
             <div class="input-group">
-                <label for="mode-select">🚇 Transport Mode</label>
+                <label for="mode-select">🚇 Default Preferred Mode</label>
                 <select id="mode-select">
                     <option value="TRANSIT" selected>Public Transit</option>
                     <option value="BICYCLING">Bicycling</option>
                     <option value="WALKING">Walking</option>
-                    <option value="DRIVING">Driving</option>
                 </select>
             </div>
 
             <div class="destinations-wrapper">
-                <label>🎯 Usual Destinations</label>
-
-                <div class="input-group">
-                    <gmp-place-autocomplete id="dest-1" placeholder="Work address..."></gmp-place-autocomplete>
-                    <div id="res-1" class="route-result"></div>
+                <div class="destinations-header">
+                    <label>🎯 Usual Destinations</label>
+                    <button type="button" class="secondary-button" onclick="startCreatingDestination()">+ Add</button>
                 </div>
-                <div class="input-group">
-                    <gmp-place-autocomplete id="dest-2" placeholder="School address..."></gmp-place-autocomplete>
-                    <div id="res-2" class="route-result"></div>
-                </div>
-                <div class="input-group">
-                    <gmp-place-autocomplete id="dest-3" placeholder="Hospital / Other..."></gmp-place-autocomplete>
-                    <div id="res-3" class="route-result"></div>
+                <div id="destinations-list" class="destinations-list"></div>
+                <div id="destination-editor" class="destination-editor">
+                    <div class="editor-header">
+                        <div id="destination-editor-title" class="editor-title">New destination</div>
+                        <button type="button" class="ghost-button" onclick="cancelDestinationEdit()">Close</button>
+                    </div>
+                    <div class="input-group">
+                        <label for="destination-name-input">Name</label>
+                        <input type="text" id="destination-name-input" placeholder="Work, Gym, Parents...">
+                    </div>
+                    <div class="input-group">
+                        <label for="destination-address-input">Address</label>
+                        <gmp-place-autocomplete id="destination-address-input" placeholder="Enter an address in Paris..."></gmp-place-autocomplete>
+                    </div>
+                    <div class="editor-actions">
+                        <button type="button" class="ghost-button" onclick="cancelDestinationEdit()">Cancel</button>
+                        <button type="button" onclick="saveDestinationDefinition()">Save destination</button>
+                    </div>
                 </div>
             </div>
 
@@ -198,10 +384,7 @@
             <thead>
                 <tr>
                     <th>Potential Home</th>
-                    <th>Mode</th>
-                    <th>To Work</th>
-                    <th>To School</th>
-                    <th>To Other</th>
+                    <th>Destinations</th>
                     <th>Actions</th>
                 </tr>
             </thead>
@@ -213,10 +396,24 @@
     <script>
         let map;
         let renderers = [];
+        let homeMarker;
+        let geocoder;
         let currentHomeData = null;
+        let routeSelections = [];
+        let activeSavedIndex = null;
+        let usualDestinations = [];
+        let destinationEditIndex = null;
 
         const PARIS_COORDS = { lat: 48.8566, lng: 2.3522 };
-        const routeColors = ['#2563eb', '#10b981', '#f59e0b'];
+        const routeColors = ['#2563eb', '#10b981', '#f59e0b', '#f97316', '#8b5cf6', '#ef4444'];
+        const FORM_STATE_KEY = "commuteFormState";
+        const DESTINATIONS_STORAGE_KEY = "usualDestinations";
+        const LEGACY_DESTINATION_NAMES = ["Work", "School", "Other"];
+        const TRAVEL_MODES = [
+            { value: "TRANSIT", label: "Transit", icon: "🚇" },
+            { value: "BICYCLING", label: "Bike", icon: "🚲" },
+            { value: "WALKING", label: "Walk", icon: "🚶" }
+        ];
 
         function setupAddressAutocomplete(inputId) {
             const autocompleteElement = document.getElementById(inputId);
@@ -236,13 +433,32 @@
                     autocompleteElement.dataset.lat = String(place.location.lat());
                     autocompleteElement.dataset.lng = String(place.location.lng());
                 }
+
+                if (inputId === "home-input") {
+                    syncHomeMarkerFromInput(true);
+                    persistFormState();
+                }
             });
 
             autocompleteElement.addEventListener("input", () => {
                 delete autocompleteElement.dataset.selectedAddress;
                 delete autocompleteElement.dataset.lat;
                 delete autocompleteElement.dataset.lng;
+
+                if (inputId === "home-input") {
+                    clearHomeMarker();
+                    persistFormState();
+                }
             });
+        }
+
+        function escapeHtml(value = "") {
+            return value
+                .replaceAll("&", "&amp;")
+                .replaceAll("<", "&lt;")
+                .replaceAll(">", "&gt;")
+                .replaceAll('"', "&quot;")
+                .replaceAll("'", "&#39;");
         }
 
         function getAddressValue(elementId) {
@@ -250,8 +466,383 @@
             return element.dataset.selectedAddress || element.value || "";
         }
 
+        function setAddressValue(elementId, address, coords = null) {
+            const element = document.getElementById(elementId);
+            element.value = address || "";
+            if (address) {
+                element.dataset.selectedAddress = address;
+            } else {
+                delete element.dataset.selectedAddress;
+            }
+
+            if (coords) {
+                element.dataset.lat = String(coords.lat);
+                element.dataset.lng = String(coords.lng);
+            } else {
+                delete element.dataset.lat;
+                delete element.dataset.lng;
+            }
+        }
+
+        function getCoordinatesValue(elementId) {
+            const element = document.getElementById(elementId);
+            const lat = Number(element.dataset.lat);
+            const lng = Number(element.dataset.lng);
+
+            if (Number.isFinite(lat) && Number.isFinite(lng)) {
+                return { lat, lng };
+            }
+
+            return null;
+        }
+
+        function setHomeMarkerPosition(coords, shouldPan = false) {
+            if (!coords || !map) return;
+
+            if (!homeMarker) {
+                homeMarker = new google.maps.Marker({
+                    map,
+                    title: "Potential New Home"
+                });
+            }
+
+            homeMarker.setPosition(coords);
+
+            if (shouldPan) {
+                map.panTo(coords);
+            }
+        }
+
+        function clearHomeMarker() {
+            if (homeMarker) {
+                homeMarker.setMap(null);
+                homeMarker = null;
+            }
+        }
+
+        function syncHomeMarkerFromInput(shouldPan = false) {
+            const coords = getCoordinatesValue("home-input");
+            if (coords) {
+                setHomeMarkerPosition(coords, shouldPan);
+            }
+        }
+
+        async function setHomeFromMapClick(latLng) {
+            try {
+                const response = await geocoder.geocode({ location: latLng.toJSON() });
+                const address = response.results?.[0]?.formatted_address;
+
+                if (!address) {
+                    alert("No address found for this point.");
+                    return;
+                }
+
+                const coords = {
+                    lat: latLng.lat(),
+                    lng: latLng.lng()
+                };
+
+                setAddressValue("home-input", address, coords);
+                setHomeMarkerPosition(coords, true);
+                persistFormState();
+            } catch (error) {
+                console.error("Reverse geocoding failed", error);
+                const message = String(error?.message || error || "");
+                if (message.includes("REQUEST_DENIED")) {
+                    alert("Reverse geocoding is blocked. Please enable Geocoding API and allow it for this API key.");
+                } else {
+                    alert("Unable to retrieve an address for this map location.");
+                }
+            }
+        }
+
+        function cloneDestinations(destinations = []) {
+            return destinations.map(destination => ({
+                name: destination.name || "Untitled",
+                address: destination.address || ""
+            }));
+        }
+
+        function getResultElementId(index) {
+            return `destination-result-${index}`;
+        }
+
+        function persistFormState() {
+            const formState = {
+                home: getAddressValue("home-input"),
+                homeCoords: getCoordinatesValue("home-input"),
+                preferredMode: document.getElementById("mode-select").value
+            };
+
+            localStorage.setItem(FORM_STATE_KEY, JSON.stringify(formState));
+        }
+
+        function restoreFormState() {
+            const savedState = JSON.parse(localStorage.getItem(FORM_STATE_KEY) || "null");
+            if (!savedState) return;
+
+            setAddressValue("home-input", savedState.home || "", savedState.homeCoords || null);
+            if (savedState.preferredMode && TRAVEL_MODES.some(mode => mode.value === savedState.preferredMode)) {
+                document.getElementById("mode-select").value = savedState.preferredMode;
+            }
+        }
+
+        function loadUsualDestinations() {
+            const savedDestinations = JSON.parse(localStorage.getItem(DESTINATIONS_STORAGE_KEY) || "[]");
+            if (savedDestinations.length > 0) {
+                usualDestinations = cloneDestinations(savedDestinations);
+                return;
+            }
+
+            const legacyState = JSON.parse(localStorage.getItem(FORM_STATE_KEY) || "null");
+            const legacyDestinations = (legacyState?.destinations || [])
+                .filter(Boolean)
+                .map((address, index) => ({
+                    name: LEGACY_DESTINATION_NAMES[index] || `Destination ${index + 1}`,
+                    address
+                }));
+
+            usualDestinations = legacyDestinations;
+            if (legacyDestinations.length > 0) {
+                saveUsualDestinations();
+            }
+        }
+
+        function saveUsualDestinations() {
+            localStorage.setItem(DESTINATIONS_STORAGE_KEY, JSON.stringify(usualDestinations));
+        }
+
+        function clearRenderedRoutes() {
+            renderers.forEach(renderer => {
+                if (renderer.setMap) renderer.setMap(null);
+                else renderer.map = null;
+            });
+            renderers = [];
+        }
+
+        function resetCurrentResults() {
+            clearRenderedRoutes();
+            routeSelections = [];
+            currentHomeData = null;
+            document.getElementById("save-btn").style.display = "none";
+            setActiveSavedRow(null);
+        }
+
+        function formatSelectionSummary(selectedModes = []) {
+            return selectedModes.filter(Boolean).join(" / ");
+        }
+
+        function setActiveSavedRow(index) {
+            activeSavedIndex = index;
+            document.querySelectorAll(".saved-row").forEach((row, rowIndex) => {
+                row.classList.toggle("active", index !== null && rowIndex === index);
+            });
+        }
+
+        function openDestinationEditor(index = null) {
+            destinationEditIndex = index;
+            const editor = document.getElementById("destination-editor");
+            const title = document.getElementById("destination-editor-title");
+
+            if (index === null) {
+                title.textContent = "New destination";
+                document.getElementById("destination-name-input").value = "";
+                setAddressValue("destination-address-input", "");
+            } else {
+                const destination = usualDestinations[index];
+                title.textContent = `Edit ${destination.name}`;
+                document.getElementById("destination-name-input").value = destination.name;
+                setAddressValue("destination-address-input", destination.address);
+            }
+
+            editor.style.display = "flex";
+        }
+
+        function startCreatingDestination() {
+            openDestinationEditor(null);
+        }
+
+        function startEditingDestination(index) {
+            openDestinationEditor(index);
+        }
+
+        function cancelDestinationEdit() {
+            destinationEditIndex = null;
+            document.getElementById("destination-editor").style.display = "none";
+            document.getElementById("destination-name-input").value = "";
+            setAddressValue("destination-address-input", "");
+        }
+
+        function saveDestinationDefinition() {
+            const name = document.getElementById("destination-name-input").value.trim();
+            const address = getAddressValue("destination-address-input").trim();
+
+            if (!name) {
+                alert("Please add a destination name.");
+                return;
+            }
+
+            if (!address) {
+                alert("Please choose a destination address.");
+                return;
+            }
+
+            const nextDestination = { name, address };
+
+            if (destinationEditIndex === null) {
+                usualDestinations.push(nextDestination);
+            } else {
+                usualDestinations[destinationEditIndex] = nextDestination;
+            }
+
+            saveUsualDestinations();
+            cancelDestinationEdit();
+            resetCurrentResults();
+            renderUsualDestinations();
+        }
+
+        function deleteDestinationDefinition(index) {
+            usualDestinations.splice(index, 1);
+            saveUsualDestinations();
+            cancelDestinationEdit();
+            resetCurrentResults();
+            renderUsualDestinations();
+        }
+
+        function renderUsualDestinations() {
+            const list = document.getElementById("destinations-list");
+            list.innerHTML = "";
+
+            if (usualDestinations.length === 0) {
+                const empty = document.createElement("div");
+                empty.className = "destination-empty";
+                empty.textContent = "Add named destinations once, then reuse them every time.";
+                list.appendChild(empty);
+                return;
+            }
+
+            usualDestinations.forEach((destination, index) => {
+                const item = document.createElement("div");
+                item.className = "destination-item";
+
+                const row = document.createElement("div");
+                row.className = "destination-row";
+
+                const title = document.createElement("div");
+                title.className = "destination-title";
+                title.textContent = destination.name;
+
+                const actions = document.createElement("div");
+                actions.className = "destination-actions";
+
+                const editButton = document.createElement("button");
+                editButton.type = "button";
+                editButton.className = "icon-button";
+                editButton.textContent = "Edit";
+                editButton.addEventListener("click", () => startEditingDestination(index));
+
+                const deleteButton = document.createElement("button");
+                deleteButton.type = "button";
+                deleteButton.className = "icon-button danger-button";
+                deleteButton.textContent = "Delete";
+                deleteButton.addEventListener("click", () => deleteDestinationDefinition(index));
+
+                actions.append(editButton, deleteButton);
+                row.append(title, actions);
+
+                const result = document.createElement("div");
+                result.id = getResultElementId(index);
+                result.className = "route-result";
+
+                const selection = routeSelections[index];
+                if (
+                    selection &&
+                    selection.destination.name === destination.name &&
+                    selection.destination.address === destination.address
+                ) {
+                    renderDestinationOptions(result, index, selection.modeResults);
+                }
+
+                item.append(row, result);
+                list.appendChild(item);
+            });
+        }
+
+        function renderDestinationOptions(resultContainer, destinationIndex, modeResults) {
+            resultContainer.innerHTML = "";
+
+            const options = document.createElement("div");
+            options.className = "mode-options";
+
+            TRAVEL_MODES.forEach(mode => {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = "mode-chip";
+
+                const modeData = modeResults[mode.value];
+                if (!modeData?.available) {
+                    button.classList.add("unavailable");
+                    button.disabled = true;
+                    button.innerHTML = `<span class="mode-chip-label">${mode.icon} ${mode.label}</span><span>Unavailable</span>`;
+                } else {
+                    if (routeSelections[destinationIndex]?.selectedMode === mode.value) {
+                        button.classList.add("selected");
+                    }
+                    button.innerHTML = `<span class="mode-chip-label">${mode.icon} ${mode.label}</span><span>${modeData.durationText} (${modeData.distanceText})</span>`;
+                    button.addEventListener("click", () => selectModeForDestination(destinationIndex, mode.value));
+                }
+
+                options.appendChild(button);
+            });
+
+            resultContainer.appendChild(options);
+            resultContainer.style.display = "block";
+        }
+
+        function renderSelectedRoutes() {
+            clearRenderedRoutes();
+
+            routeSelections.forEach((selection, index) => {
+                if (!selection?.selectedMode) return;
+
+                const modeData = selection.modeResults[selection.selectedMode];
+                if (!modeData?.route) return;
+
+                const polylines = modeData.route.createPolylines({
+                    polylineOptions: {
+                        strokeColor: routeColors[index % routeColors.length],
+                        strokeOpacity: 0.7,
+                        strokeWeight: 5
+                    }
+                });
+
+                polylines.forEach(polyline => polyline.setMap(map));
+                renderers.push(...polylines);
+            });
+        }
+
+        function selectModeForDestination(destinationIndex, modeValue) {
+            const selection = routeSelections[destinationIndex];
+            const modeData = selection?.modeResults?.[modeValue];
+            if (!selection || !modeData?.available || !currentHomeData) return;
+
+            selection.selectedMode = modeValue;
+            currentHomeData.times[destinationIndex] = modeData.durationText;
+            currentHomeData.selectedModes[destinationIndex] = modeData.label;
+            currentHomeData.selectedModeValues[destinationIndex] = modeValue;
+            currentHomeData.mode = formatSelectionSummary(currentHomeData.selectedModes);
+
+            const resultContainer = document.getElementById(getResultElementId(destinationIndex));
+            if (resultContainer) {
+                renderDestinationOptions(resultContainer, destinationIndex, selection.modeResults);
+            }
+
+            renderSelectedRoutes();
+        }
+
         async function initMap() {
             await google.maps.importLibrary("places");
+            const { Geocoder } = await google.maps.importLibrary("geocoding");
 
             map = new google.maps.Map(document.getElementById("map"), {
                 center: PARIS_COORDS,
@@ -260,152 +851,249 @@
                 streetViewControl: false,
                 mapId: "DEMO_MAP_ID"
             });
+            geocoder = new Geocoder();
 
-            ['home-input', 'dest-1', 'dest-2', 'dest-3'].forEach(setupAddressAutocomplete);
+            map.addListener("click", async event => {
+                await setHomeFromMapClick(event.latLng);
+            });
 
+            ["home-input", "destination-address-input"].forEach(setupAddressAutocomplete);
+            document.getElementById("mode-select").addEventListener("change", persistFormState);
+
+            restoreFormState();
+            syncHomeMarkerFromInput();
+            loadUsualDestinations();
+            renderUsualDestinations();
             loadSavedLocations();
         }
 
-        async function calculateRoutes() {
-            const home = getAddressValue('home-input');
-            const mode = document.getElementById('mode-select').value;
-
-            const destinations = [
-                { id: 'dest-1', resId: 'res-1', val: getAddressValue('dest-1') },
-                { id: 'dest-2', resId: 'res-2', val: getAddressValue('dest-2') },
-                { id: 'dest-3', resId: 'res-3', val: getAddressValue('dest-3') }
-            ];
-
+        async function calculateRoutes(savedScenario = null) {
+            const home = savedScenario?.address ?? getAddressValue("home-input");
             if (!home) {
                 alert("Please enter a potential new home address.");
                 return;
             }
 
-            renderers.forEach(r => {
-                if (r.setMap) r.setMap(null); // Clear Polylines
-                else r.map = null;            // Clear AdvancedMarkers
-            });
-            renderers = [];
+            const destinations = cloneDestinations(savedScenario?.destinations?.length ? savedScenario.destinations : usualDestinations);
+            if (destinations.length === 0) {
+                alert("Please add at least one usual destination.");
+                return;
+            }
+
+            if (savedScenario?.destinations?.length) {
+                usualDestinations = cloneDestinations(savedScenario.destinations);
+                saveUsualDestinations();
+                renderUsualDestinations();
+            }
+
+            setAddressValue("home-input", home, savedScenario?.homeCoords || getCoordinatesValue("home-input"));
+            syncHomeMarkerFromInput(true);
+            persistFormState();
+
+            clearRenderedRoutes();
+            routeSelections = [];
 
             currentHomeData = {
                 address: home,
-                mode: mode,
-                times: ["-", "-", "-"]
+                homeCoords: getCoordinatesValue("home-input"),
+                mode: "",
+                times: new Array(destinations.length).fill("-"),
+                selectedModes: new Array(destinations.length).fill(""),
+                selectedModeValues: new Array(destinations.length).fill(""),
+                destinations
             };
 
-            document.getElementById('save-btn').style.display = 'none';
-            let validRoutes = 0;
+            document.getElementById("save-btn").style.display = "none";
+            renderUsualDestinations();
 
-            const calcBtn = document.getElementById('calc-btn');
+            let validRoutes = 0;
+            const preferredMode = document.getElementById("mode-select").value;
+            const savedModeValues = savedScenario?.selectedModeValues || [];
+
+            const calcBtn = document.getElementById("calc-btn");
             calcBtn.disabled = true;
             calcBtn.innerText = "Calculating...";
 
-            const { Route } = await google.maps.importLibrary("routes");
-            await google.maps.importLibrary("marker");
+            try {
+                const { Route } = await google.maps.importLibrary("routes");
 
-            for (let i = 0; i < destinations.length; i++) {
-                const dest = destinations[i];
-                const resDiv = document.getElementById(dest.resId);
+                for (let i = 0; i < destinations.length; i++) {
+                    const destination = destinations[i];
+                    const resultContainer = document.getElementById(getResultElementId(i));
 
-                if (!dest.val) {
-                    resDiv.style.display = 'none';
-                    continue;
-                }
+                    if (!resultContainer || !destination.address) continue;
 
-                const request = {
-                    origin: home,
-                    destination: dest.val,
-                    travelMode: mode,
-                    fields: ["*"] // Fetch all required Route properties
-                };
+                    resultContainer.innerHTML = "";
+                    resultContainer.style.display = "none";
 
-                try {
-                    const { routes } = await Route.computeRoutes(request);
-                    if (!routes || routes.length === 0) throw new Error("No route found");
-                    const route = routes[0];
+                    const modeResults = {};
 
-                    const polylines = route.createPolylines({
-                        polylineOptions: { strokeColor: routeColors[i], strokeOpacity: 0.7, strokeWeight: 5 }
-                    });
-                    polylines.forEach(p => p.setMap(map));
-                    renderers.push(...polylines);
+                    for (const travelMode of TRAVEL_MODES) {
+                        const request = {
+                            origin: home,
+                            destination: destination.address,
+                            travelMode: travelMode.value,
+                            fields: ["*"]
+                        };
 
-                    if (route.createWaypointAdvancedMarkers) {
-                        const markers = await route.createWaypointAdvancedMarkers();
-                        markers.forEach(m => m.map = map);
-                        renderers.push(...markers);
+                        try {
+                            const { routes } = await Route.computeRoutes(request);
+                            if (!routes || routes.length === 0) throw new Error("No route found");
+
+                            const route = routes[0];
+                            const leg = route.legs[0];
+                            modeResults[travelMode.value] = {
+                                available: true,
+                                route,
+                                label: travelMode.label,
+                                durationText: leg.localizedValues?.duration || leg.localizedValues?.staticDuration || "-",
+                                distanceText: leg.localizedValues?.distance || "-"
+                            };
+                        } catch (error) {
+                            console.error(`Route request failed for ${travelMode.value}`, error);
+                            modeResults[travelMode.value] = {
+                                available: false,
+                                label: travelMode.label
+                            };
+                        }
                     }
 
-                    const leg = route.legs[0];
-                    const durationText = leg.localizedValues?.duration || leg.localizedValues?.staticDuration || "-";
-                    const distanceText = leg.localizedValues?.distance || "-";
+                    const preferredSelection = savedModeValues[i] || preferredMode;
+                    const defaultMode = modeResults[preferredSelection]?.available
+                        ? preferredSelection
+                        : TRAVEL_MODES.find(mode => modeResults[mode.value]?.available)?.value;
 
-                    resDiv.innerText = `⏱️ ${durationText} (${distanceText})`;
-                    resDiv.style.display = 'block';
+                    if (!defaultMode) {
+                        resultContainer.textContent = "No routes found for this destination";
+                        resultContainer.style.display = "block";
+                        continue;
+                    }
 
-                    currentHomeData.times[i] = durationText;
+                    routeSelections[i] = {
+                        destination,
+                        modeResults,
+                        selectedMode: defaultMode
+                    };
+
+                    selectModeForDestination(i, defaultMode);
                     validRoutes++;
-
-                } catch (error) {
-                    console.error("Directions request failed", error);
-                    resDiv.innerText = "❌ Route not found";
-                    resDiv.style.display = 'block';
                 }
+            } finally {
+                calcBtn.disabled = false;
+                calcBtn.innerText = "Calculate Routes";
             }
-
-            calcBtn.disabled = false;
-            calcBtn.innerText = "Calculate Routes";
 
             if (validRoutes > 0) {
-                document.getElementById('save-btn').style.display = 'block';
+                document.getElementById("save-btn").style.display = "block";
             }
+        }
+
+        function createScenarioSignature(item) {
+            return JSON.stringify({
+                address: item.address,
+                destinations: item.destinations,
+                selectedModeValues: item.selectedModeValues
+            });
         }
 
         function saveLocation() {
             if (!currentHomeData) return;
-            let saved = JSON.parse(localStorage.getItem('savedHomes') || '[]');
 
-            if (!saved.some(item => item.address === currentHomeData.address && item.mode === currentHomeData.mode)) {
-                saved.push(currentHomeData);
-                localStorage.setItem('savedHomes', JSON.stringify(saved));
+            const snapshot = JSON.parse(JSON.stringify(currentHomeData));
+            const saved = JSON.parse(localStorage.getItem("savedHomes") || "[]");
+            const signature = createScenarioSignature(snapshot);
+
+            if (!saved.some(item => createScenarioSignature(item) === signature)) {
+                saved.push(snapshot);
+                localStorage.setItem("savedHomes", JSON.stringify(saved));
                 loadSavedLocations();
             }
 
-            document.getElementById('save-btn').innerText = "✅ Saved!";
+            document.getElementById("save-btn").innerText = "✅ Saved!";
             setTimeout(() => {
-                document.getElementById('save-btn').innerText = "⭐ Save this Location";
+                document.getElementById("save-btn").innerText = "⭐ Save this Location";
             }, 2000);
         }
 
-        function loadSavedLocations() {
-            const tbody = document.getElementById('saved-table-body');
-            tbody.innerHTML = '';
+        function buildSavedDestinationSummary(item) {
+            const destinations = item.destinations || [];
+            const summaryLines = destinations.map((destination, index) => {
+                const duration = item.times?.[index] || "-";
+                const mode = item.selectedModes?.[index] || "-";
+                return `
+                    <div class="saved-destination-line">
+                        <span class="saved-destination-name">${escapeHtml(destination.name || `Destination ${index + 1}`)}</span>
+                        <span>${escapeHtml(duration)}</span>
+                        <span class="saved-destination-meta">(${escapeHtml(mode)})</span>
+                    </div>
+                `;
+            });
 
-            const saved = JSON.parse(localStorage.getItem('savedHomes') || '[]');
+            return `<div class="saved-destination-list">${summaryLines.join("")}</div>`;
+        }
+
+        function loadSavedLocations() {
+            const tbody = document.getElementById("saved-table-body");
+            tbody.innerHTML = "";
+
+            const saved = JSON.parse(localStorage.getItem("savedHomes") || "[]");
 
             if (saved.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#64748b;">No locations saved yet.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="3" style="text-align:center; color:#64748b;">No locations saved yet.</td></tr>';
                 return;
             }
 
             saved.forEach((item, index) => {
-                const tr = document.createElement('tr');
-                tr.innerHTML = `
-                    <td><strong>${item.address}</strong></td>
-                    <td>${item.mode}</td>
-                    <td>${item.times[0]}</td>
-                    <td>${item.times[1]}</td>
-                    <td>${item.times[2]}</td>
-                    <td><button onclick="deleteLocation(${index})" style="background:#ef4444; padding: 0.4rem 0.8rem; font-size: 0.8rem;">Delete</button></td>
-                `;
+                const tr = document.createElement("tr");
+                tr.className = "saved-row";
+                tr.addEventListener("click", () => restoreSavedLocation(index));
+
+                const homeCell = document.createElement("td");
+                homeCell.innerHTML = `<strong>${escapeHtml(item.address)}</strong>`;
+
+                const summaryCell = document.createElement("td");
+                summaryCell.innerHTML = buildSavedDestinationSummary(item);
+
+                const actionCell = document.createElement("td");
+                const deleteButton = document.createElement("button");
+                deleteButton.type = "button";
+                deleteButton.className = "icon-button danger-button";
+                deleteButton.textContent = "Delete";
+                deleteButton.addEventListener("click", event => deleteLocation(event, index));
+                actionCell.appendChild(deleteButton);
+
+                tr.append(homeCell, summaryCell, actionCell);
+
+                if (index === activeSavedIndex) {
+                    tr.classList.add("active");
+                }
+
                 tbody.appendChild(tr);
             });
         }
 
-        function deleteLocation(index) {
-            let saved = JSON.parse(localStorage.getItem('savedHomes') || '[]');
+        async function restoreSavedLocation(index) {
+            const saved = JSON.parse(localStorage.getItem("savedHomes") || "[]");
+            const item = saved[index];
+            if (!item) return;
+
+            setActiveSavedRow(index);
+            await calculateRoutes(item);
+        }
+
+        function deleteLocation(event, index) {
+            event.stopPropagation();
+
+            const saved = JSON.parse(localStorage.getItem("savedHomes") || "[]");
             saved.splice(index, 1);
-            localStorage.setItem('savedHomes', JSON.stringify(saved));
+            localStorage.setItem("savedHomes", JSON.stringify(saved));
+
+            if (activeSavedIndex === index) {
+                resetCurrentResults();
+            } else if (activeSavedIndex !== null && activeSavedIndex > index) {
+                activeSavedIndex -= 1;
+            }
+
             loadSavedLocations();
         }
     </script>
